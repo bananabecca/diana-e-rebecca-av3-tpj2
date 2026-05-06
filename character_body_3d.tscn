@@ -1,0 +1,34 @@
+[gd_scene load_steps=7 format=3 uid="uid://bwju2n482ykjc"]
+
+[ext_resource type="PackedScene" uid="uid://e03l7pbd8y0y" path="res://blaster-a.glb" id="1_fb3t6"]
+[ext_resource type="Script" uid="uid://crt1bla4vnjfi" path="res://character_body_3d.gd" id="1_vd578"]
+[ext_resource type="Texture2D" uid="uid://s82t2p5cdyb2" path="res://colormap.png" id="2_vd578"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c7tqt"]
+albedo_texture = ExtResource("2_vd578")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nl27k"]
+albedo_texture = ExtResource("2_vd578")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_obynr"]
+
+[node name="CharacterBody3D" type="CharacterBody3D"]
+script = ExtResource("1_vd578")
+
+[node name="camera" type="Camera3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31557888, 0)
+
+[node name="blaster-a2" parent="camera" instance=ExtResource("1_fb3t6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.29001558, -0.7779297)
+
+[node name="blaster-a" parent="camera/blaster-a2" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_c7tqt")
+
+[node name="magazine" parent="camera/blaster-a2/blaster-a" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_nl27k")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_obynr")
+
+[editable path="camera/blaster-a2"]

@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://bq6g5ioyhu5y0"]
+
+[ext_resource type="Texture2D" uid="uid://cl847pgdpbdmo" path="res://Adobe Express - file.png" id="1_rnc8w"]
+[ext_resource type="Script" uid="uid://ddprvcc3u3qyy" path="res://decal.gd" id="2_gp4dy"]
+
+[node name="Sprite3D" type="Sprite3D"]
+texture = ExtResource("1_rnc8w")
+script = ExtResource("2_gp4dy")

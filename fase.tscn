@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bnicexlr6sw0j"]
+
+[ext_resource type="Script" uid="uid://e0124het6k6p" path="res://fase.gd" id="1_ihpo2"]
+[ext_resource type="PackedScene" uid="uid://bwju2n482ykjc" path="res://character_body_3d.tscn" id="2_udkue"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ihpo2"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_udkue"]
+sky_material = SubResource("ProceduralSkyMaterial_ihpo2")
+
+[sub_resource type="Environment" id="Environment_qcukj"]
+background_mode = 2
+sky = SubResource("Sky_udkue")
+tonemap_mode = 2
+
+[node name="fase" type="Node3D" unique_id=1707673012]
+script = ExtResource("1_ihpo2")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=984273378]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 3.873784, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1533027669]
+environment = SubResource("Environment_qcukj")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=39574859]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=671737391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -0.4339261)
+size = Vector3(15, 1, 15)
+
+[node name="personagem" parent="." unique_id=1803192554 instance=ExtResource("2_udkue")]
+unique_name_in_owner = true
